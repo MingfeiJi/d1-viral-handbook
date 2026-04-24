@@ -1,0 +1,2059 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>D1 · 爆款情报 · 落地手册</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,700;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f4efe3;
+  --cream-2: #ebe4d2;
+  --paper: #fbf7ed;
+  --ink: #191613;
+  --ink-2: #3d3730;
+  --ink-3: #6d6759;
+  --muted: #958d7c;
+  --muted-2: #c4bda8;
+  --line: #d4ccb6;
+  --line-soft: #e0d9c3;
+  
+  --red: #b8341e;         /* 朱红 · 重要 */
+  --red-soft: #efd4c8;
+  --ink-block: #1a1816;   /* 墨黑块 */
+  --gold: #b8891c;        /* 金 · LLM */
+  --gold-soft: #f0e4c0;
+  --sage: #5a6d3d;        /* 灰绿 · 确定性 */
+  --sage-soft: #d4d8c2;
+  --royal: #2c4a6b;       /* 深蓝 · MCP */
+  --royal-soft: #c8d4e0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Noto Sans SC", -apple-system, sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* paper texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: 
+    radial-gradient(ellipse at 10% 20%, rgba(139,119,80,0.035) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 80%, rgba(139,119,80,0.03) 0%, transparent 50%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='n'><feTurbulence baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.22 0 0 0 0 0.1 0 0 0 0.028 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  pointer-events: none;
+  z-index: 1;
+  mix-blend-mode: multiply;
+}
+
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 56px; position: relative; z-index: 2; }
+
+/* ══════════ MASTHEAD ══════════ */
+.mast {
+  padding: 48px 0 36px;
+  border-bottom: 3px double var(--ink);
+  position: relative;
+}
+.mast-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.mast-top .vol { color: var(--red); font-weight: 600; }
+h1.mast-title {
+  font-family: "Newsreader", "Noto Serif SC", serif;
+  font-size: clamp(44px, 6.5vw, 88px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+  font-variation-settings: "opsz" 72;
+}
+h1.mast-title .ital { font-style: italic; color: var(--red); font-variation-settings: "opsz" 72; }
+h1.mast-title .amp {
+  font-family: "Newsreader", serif;
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 300;
+  font-size: 0.9em;
+}
+.mast-deck {
+  max-width: 880px;
+  font-family: "Newsreader", "Noto Serif SC", serif;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  font-weight: 300;
+  font-style: italic;
+  margin-bottom: 32px;
+}
+.mast-deck strong { color: var(--red); font-style: normal; font-weight: 500; }
+
+.mast-byline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: 32px;
+}
+.byline-cell {
+  background: var(--cream);
+  padding: 18px 22px;
+}
+.byline-cell .label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.byline-cell .val {
+  font-family: "Newsreader", "Noto Serif SC", serif;
+  font-size: 17px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.byline-cell .val small {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--red);
+  margin-top: 2px;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+/* ══════════ NAV ══════════ */
+.nav {
+  position: sticky; top: 0;
+  background: rgba(244,239,227,0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--line);
+  z-index: 50;
+  padding: 14px 56px;
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; gap: 28px; align-items: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  overflow-x: auto;
+}
+.nav-inner .brand {
+  color: var(--red); font-weight: 600; flex-shrink: 0;
+  font-family: "Newsreader", serif;
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.nav-inner .push { flex: 1; }
+.nav-inner a {
+  color: var(--ink-3); text-decoration: none; white-space: nowrap;
+  transition: color 0.15s; flex-shrink: 0;
+}
+.nav-inner a:hover { color: var(--ink); }
+
+/* ══════════ SECTION ══════════ */
+section.chap {
+  padding: 88px 0 48px;
+  border-bottom: 1px solid var(--line);
+  position: relative;
+}
+
+.chap-head {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+  align-items: end;
+}
+.chap-num {
+  font-family: "Newsreader", serif;
+  font-size: 180px;
+  line-height: 0.75;
+  color: var(--red);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  font-variation-settings: "opsz" 72;
+}
+.chap-title-wrap { align-self: end; padding-bottom: 12px; }
+.chap-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+.chap-title {
+  font-family: "Newsreader", "Noto Serif SC", serif;
+  font-size: 52px;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  color: var(--ink);
+}
+.chap-title em { font-style: italic; color: var(--red); }
+
+.chap-lede {
+  font-family: "Newsreader", "Noto Serif SC", serif;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 880px;
+  font-weight: 300;
+  margin-bottom: 40px;
+  font-style: italic;
+}
+.chap-lede strong { color: var(--red); font-style: normal; font-weight: 500; }
+
+h3.sh {
+  font-family: "Newsreader", "Noto Serif SC", serif;
+  font-weight: 500;
+  font-size: 32px;
+  margin: 56px 0 18px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ink);
+}
+h3.sh .label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--red);
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  margin-left: auto;
+}
+
+h4.ssh {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 36px 0 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--line);
+}
+
+p { color: var(--ink-2); margin-bottom: 18px; }
+p strong { color: var(--ink); font-weight: 500; }
+p em { color: var(--red); font-style: italic; font-family: "Newsreader", serif; font-size: 16px; }
+
+/* ══════════ KEY INSIGHT BOX ══════════ */
+.insight {
+  margin: 36px 0 48px;
+  padding: 32px 40px;
+  background: var(--ink-block);
+  color: var(--cream);
+  position: relative;
+  font-family: "Newsreader", "Noto Serif SC", serif;
+}
+.insight::before {
+  content: "◆";
+  position: absolute;
+  top: 20px; left: 12px;
+  color: var(--gold);
+  font-size: 20px;
+}
+.insight .in-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.insight .in-body {
+  font-size: 20px;
+  line-height: 1.5;
+  font-weight: 300;
+  font-style: italic;
+}
+.insight .in-body strong {
+  color: var(--gold);
+  font-style: normal;
+  font-weight: 400;
+}
+
+/* ══════════ MCP DATA MAP ══════════ */
+.mcp-map {
+  margin: 32px 0;
+  padding: 32px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: 3px 4px 0 rgba(0,0,0,0.04);
+}
+.mcp-map-title {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--royal);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.mcp-map-title::before { content: "◉ "; color: var(--royal); }
+.mcp-map-sub {
+  font-family: "Newsreader", serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px dashed var(--line);
+}
+.field-group {
+  margin-bottom: 28px;
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+.field-group:last-child { margin-bottom: 0; }
+.fg-head {
+  font-family: "Newsreader", "Noto Serif SC", serif;
+  font-size: 18px;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--ink);
+  padding-top: 2px;
+  line-height: 1.3;
+}
+.fg-head small {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 4px;
+  font-style: normal;
+  font-weight: 400;
+}
+.fg-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  padding: 4px 10px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.chip.mcp { border-color: var(--royal); color: var(--royal); background: var(--royal-soft); }
+.chip.llm { border-color: var(--gold); color: #6a4c10; background: var(--gold-soft); }
+.chip.rule { border-color: var(--sage); color: #3a4a25; background: var(--sage-soft); }
+.chip.key { font-weight: 600; border-width: 1.5px; }
+
+/* ══════════ SCENARIO CARDS ══════════ */
+.scenarios {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin: 32px 0;
+}
+.scene {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 28px;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+}
+.scene:last-child { border-bottom: 1px solid var(--line); }
+.scene-num {
+  font-family: "Newsreader", serif;
+  font-style: italic;
+  font-size: 56px;
+  color: var(--red);
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+.scene-body { }
+.scene-head {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.scene-id {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--red);
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  padding: 2px 8px;
+  border: 1px solid var(--red);
+  border-radius: 2px;
+}
+.scene-title {
+  font-family: "Newsreader", "Noto Serif SC", serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.scene-freq {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-left: auto;
+}
+.utterance {
+  font-family: "Newsreader", "Noto Serif SC", serif;
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-2);
+  margin: 6px 0 16px;
+  padding-left: 16px;
+  border-left: 2px solid var(--gold);
+  line-height: 1.5;
+}
+.utterance::before { content: "「"; color: var(--red); }
+.utterance::after { content: "」"; color: var(--red); }
+
+.scene-meta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 16px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.sm-cell {
+  padding: 12px 16px;
+  border-right: 1px solid var(--line);
+  min-height: 70px;
+}
+.sm-cell:last-child { border-right: none; }
+.sm-cell .label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.sm-cell .val {
+  font-size: 12.5px;
+  color: var(--ink);
+  line-height: 1.5;
+  font-weight: 400;
+}
+.sm-cell .val code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  background: var(--cream-2);
+  padding: 1px 5px;
+  border-radius: 2px;
+  color: var(--red);
+}
+
+/* ══════════ DEEP DIVE ══════════ */
+.deep-dive {
+  margin: 40px 0;
+  padding: 40px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  position: relative;
+}
+.deep-dive::before {
+  content: "◆ DEEP DIVE";
+  position: absolute;
+  top: -11px; left: 24px;
+  background: var(--cream);
+  padding: 0 14px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  font-weight: 600;
+  color: var(--red);
+}
+
+/* ══════════ FLOW STEPS ══════════ */
+.flow {
+  margin: 28px 0;
+  display: grid;
+  gap: 0;
+}
+.flow-step {
+  display: grid;
+  grid-template-columns: 44px 90px 1fr;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px dashed var(--line);
+  align-items: start;
+}
+.flow-step:first-child { border-top: none; padding-top: 8px; }
+.flow-step .fs-num {
+  font-family: "Newsreader", serif;
+  font-style: italic;
+  font-size: 32px;
+  color: var(--red);
+  line-height: 0.9;
+  font-weight: 300;
+}
+.flow-step .fs-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+  text-align: center;
+  align-self: start;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.flow-step.mcp .fs-tag { background: var(--royal-soft); color: var(--royal); border: 1px solid var(--royal); }
+.flow-step.llm .fs-tag { background: var(--gold-soft); color: #6a4c10; border: 1px solid var(--gold); }
+.flow-step.rule .fs-tag { background: var(--sage-soft); color: #3a4a25; border: 1px solid var(--sage); }
+.flow-step.write .fs-tag { background: var(--red-soft); color: var(--red); border: 1px solid var(--red); }
+.flow-step .fs-body { }
+.flow-step .fs-title {
+  font-family: "Newsreader", "Noto Serif SC", serif;
+  font-size: 19px;
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 6px;
+  letter-spacing: -0.005em;
+}
+.flow-step .fs-desc {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.flow-step .fs-desc code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  background: var(--cream-2);
+  padding: 1px 6px;
+  border-radius: 2px;
+  color: var(--ink);
+}
+.flow-step .fs-note {
+  margin-top: 8px;
+  padding: 10px 14px;
+  background: var(--cream);
+  border-left: 2px solid var(--muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--ink-3);
+  line-height: 1.55;
+  border-radius: 0 2px 2px 0;
+}
+.flow-step .fs-note b { color: var(--ink); font-weight: 500; }
+
+/* ══════════ FEISHU TABLE (column map) ══════════ */
+.col-map {
+  margin: 28px 0;
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+  overflow-x: auto;
+  background: white;
+}
+.col-map table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 820px;
+}
+.col-map th, .col-map td {
+  padding: 10px 12px;
+  text-align: left;
+  border: 1px solid var(--line);
+  vertical-align: top;
+}
+.col-map th {
+  background: var(--ink);
+  color: var(--cream);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.col-map td { color: var(--ink-2); }
+.col-map td.mono {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.col-map td.source {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.col-map td.source.mcp { color: var(--royal); }
+.col-map td.source.llm { color: #6a4c10; }
+.col-map td.source.rule { color: #3a4a25; }
+.col-map td.example {
+  color: var(--ink-3);
+  font-style: italic;
+  font-size: 11.5px;
+  max-width: 280px;
+}
+.col-map tr:nth-child(even) td { background: var(--paper); }
+
+/* ══════════ CODE / YAML ══════════ */
+pre.code {
+  background: var(--ink-block);
+  color: var(--cream);
+  padding: 24px 28px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  line-height: 1.75;
+  overflow-x: auto;
+  border-radius: 2px;
+  margin: 24px 0;
+  border-left: 3px solid var(--gold);
+}
+pre.code .k { color: #c4a64a; font-weight: 500; }
+pre.code .s { color: #9fb578; }
+pre.code .c { color: #6a6155; font-style: italic; }
+pre.code .p { color: #d8cfb8; }
+pre.code .q { color: #d88868; }
+pre.code .n { color: #a8b5c8; }
+pre.code .hl { background: rgba(184,52,30,0.2); padding: 0 4px; color: #fff; border-radius: 2px; }
+
+/* ══════════ LLM DECISION ══════════ */
+.llm-box {
+  margin: 32px 0;
+  padding: 32px 36px;
+  background: var(--gold-soft);
+  border: 2px dashed var(--gold);
+  border-radius: 2px;
+  position: relative;
+}
+.llm-box::before {
+  content: "LLM ONLY HERE";
+  position: absolute;
+  top: -11px; left: 24px;
+  background: var(--cream);
+  padding: 0 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--gold);
+  font-weight: 700;
+}
+.llm-box h4 {
+  font-family: "Newsreader", "Noto Serif SC", serif;
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 14px;
+  font-style: italic;
+  letter-spacing: -0.005em;
+}
+.llm-box .q-list {
+  list-style: none;
+  padding: 0;
+  counter-reset: q;
+}
+.llm-box .q-list li {
+  counter-increment: q;
+  padding: 12px 0 12px 38px;
+  position: relative;
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.6;
+  border-bottom: 1px dashed rgba(184,137,28,0.4);
+}
+.llm-box .q-list li:last-child { border-bottom: none; }
+.llm-box .q-list li::before {
+  content: "Q" counter(q, decimal-leading-zero);
+  position: absolute;
+  left: 0; top: 14px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--gold);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  border: 1.5px solid var(--gold);
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: var(--cream);
+}
+.llm-box .q-list li strong { color: var(--ink); font-weight: 500; }
+.llm-box .q-list li em {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: #6a4c10;
+  font-style: normal;
+  background: rgba(255,255,255,0.6);
+  padding: 1px 5px;
+  border-radius: 2px;
+  margin-left: 4px;
+}
+
+/* ══════════ RULE TABLE ══════════ */
+table.rt {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 13px;
+  background: var(--sage-soft);
+  border: 1.5px solid var(--sage);
+}
+table.rt th, table.rt td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(90,109,61,0.3);
+  vertical-align: top;
+}
+table.rt th {
+  background: var(--sage);
+  color: var(--cream);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+table.rt td code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  background: rgba(255,255,255,0.6);
+  padding: 1px 5px;
+  border-radius: 2px;
+  color: var(--ink);
+}
+.action-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border-radius: 2px;
+}
+.action-tag.ship { background: var(--red); color: var(--cream); }
+.action-tag.review { background: var(--gold); color: var(--ink-block); }
+.action-tag.archive { background: var(--sage); color: var(--cream); }
+.action-tag.skip { background: var(--muted); color: var(--cream); }
+
+/* ══════════ CALLOUT ══════════ */
+.callout {
+  margin: 32px 0;
+  padding: 20px 28px;
+  background: var(--paper);
+  border-left: 4px solid var(--red);
+  font-family: "Newsreader", "Noto Serif SC", serif;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink);
+  font-style: italic;
+}
+.callout strong { color: var(--red); font-style: normal; font-weight: 500; }
+.callout-tag {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-style: normal;
+}
+
+/* ══════════ TOOL LIST ══════════ */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  margin: 28px 0;
+}
+.tool-card {
+  padding: 20px 24px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  position: relative;
+}
+.tool-card.mcp { border-top: 3px solid var(--royal); }
+.tool-card.feishu { border-top: 3px solid var(--red); }
+.tool-card .tc-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.tool-card.mcp .tc-tag { color: var(--royal); }
+.tool-card.feishu .tc-tag { color: var(--red); }
+.tool-card .tc-name {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.tool-card .tc-desc {
+  font-size: 12.5px;
+  color: var(--ink-2);
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+.tool-card .tc-params {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10.5px;
+  color: var(--ink-3);
+  line-height: 1.7;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+.tool-card .tc-params b { color: var(--ink); font-weight: 600; }
+
+/* ══════════ CHECKLIST ══════════ */
+.do-list {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0;
+}
+.do-list li {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  gap: 24px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  align-items: center;
+}
+.do-list li:last-child { border-bottom: 1px solid var(--line); }
+.do-list li .idx {
+  font-family: "Newsreader", serif;
+  font-style: italic;
+  font-size: 40px;
+  color: var(--red);
+  line-height: 1;
+  font-weight: 300;
+}
+.do-list li .main-t {
+  font-family: "Newsreader", "Noto Serif SC", serif;
+  font-size: 20px;
+  color: var(--ink);
+  font-weight: 500;
+  margin-bottom: 4px;
+  letter-spacing: -0.005em;
+}
+.do-list li .sub-t {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.do-list li .meta {
+  text-align: right;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  min-width: 120px;
+}
+.do-list li .meta .who { color: var(--red); font-weight: 600; display: block; margin-bottom: 4px; }
+
+/* ══════════ FOOTER ══════════ */
+footer {
+  padding: 64px 0 40px;
+  margin-top: 56px;
+  border-top: 3px double var(--ink);
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  align-items: baseline;
+}
+footer .stamp { color: var(--red); font-weight: 600; letter-spacing: 0.2em; }
+
+@media (max-width: 900px) {
+  .wrap { padding: 0 24px; }
+  .chap-head { grid-template-columns: 1fr; gap: 16px; }
+  .chap-num { font-size: 100px; }
+  .chap-title { font-size: 34px; }
+  .mast-byline { grid-template-columns: repeat(2, 1fr); }
+  .tool-grid { grid-template-columns: 1fr; }
+  .field-group { grid-template-columns: 1fr; gap: 10px; }
+  .scene { grid-template-columns: 1fr; }
+  .scene-meta { grid-template-columns: 1fr; }
+  .sm-cell { border-right: none; border-bottom: 1px solid var(--line); }
+  .do-list li { grid-template-columns: 1fr; gap: 8px; }
+  .do-list li .meta { text-align: left; }
+  .flow-step { grid-template-columns: 36px 1fr; gap: 12px; }
+  .flow-step .fs-tag { grid-column: 2; margin-top: 2px; justify-self: start; }
+  .flow-step .fs-body { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ NAV ══════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <span class="brand">TripFlow D1 Handbook</span>
+    <span class="push"></span>
+    <a href="#c1">01 起点</a>
+    <a href="#c2">02 MCP</a>
+    <a href="#c3">03 场景</a>
+    <a href="#c4">04 深入</a>
+    <a href="#c5">05 Tool</a>
+    <a href="#c6">06 动作</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+<!-- ══════════ MASTHEAD ══════════ -->
+<header class="mast">
+  <div class="mast-top">
+    <div>TRIPFLOW · INTERNAL · VIRAL INTELLIGENCE DOMAIN</div>
+    <div><span class="vol">VOL. D1</span> · 落地手册 · 2026-04-24</div>
+  </div>
+
+  <h1 class="mast-title">
+    D1 · 爆款情报<br>
+    <span class="ital">落地手册</span> <span class="amp">&</span> 开发交付
+  </h1>
+
+  <p class="mast-deck">
+    MCP 已经把脏活干完了——脚本拆解、钩子提取、主题归因、四语言仿写草稿,
+    全都在 <strong>get-viral-video-info</strong> 一次返回里。
+    Skill 的真正价值不是"让 LLM 再分析一遍",
+    是让 LLM 做<strong>业务判断和策展</strong>:
+    这条能不能用、哪个语言版本能直接发、谁该复核。
+  </p>
+
+  <div class="mast-byline">
+    <div class="byline-cell">
+      <div class="label">Domain Owner</div>
+      <div class="val">鸣飞<small>D1 viral-intelligence</small></div>
+    </div>
+    <div class="byline-cell">
+      <div class="label">开发对接</div>
+      <div class="val">浩伟<small>tools + subagent runtime</small></div>
+    </div>
+    <div class="byline-cell">
+      <div class="label">MCP 提供方</div>
+      <div class="val">现有爆款库<small>get-viral-video-info 已就绪</small></div>
+    </div>
+    <div class="byline-cell">
+      <div class="label">产出形态</div>
+      <div class="val">飞书多维表<small>每个场景一张表</small></div>
+    </div>
+  </div>
+</header>
+
+
+<!-- ══════════ CHAPTER 01 ══════════ -->
+<section class="chap" id="c1">
+  <div class="chap-head">
+    <div class="chap-num">01</div>
+    <div class="chap-title-wrap">
+      <div class="chap-kicker">§ 认知重置</div>
+      <h2 class="chap-title">开工前 <em>必须改的</em> 一个判断</h2>
+    </div>
+  </div>
+
+  <p class="chap-lede">
+    之前我给你的 Skill 设计里,<strong>默认了 LLM 要从视频原文里抽脚本、提钩子、生成仿写</strong>。
+    这个假设错了。MCP 返回的一条视频数据里,这些事情<strong>全部已经做完</strong>——
+    而且是用 Gemini 3 Flash 做的,质量可靠,成本已经付过了。
+  </p>
+
+  <div class="insight">
+    <div class="in-tag">◆ 核心认知校正</div>
+    <div class="in-body">
+      TripFlow D1 的 SubAgent <strong>不是分析器</strong>,
+      是<strong>策展员和质检员</strong>。
+      MCP 交给我们一桌已经做好的菜,SubAgent 的工作是——挑出今天能上桌的、
+      告诉运营为什么挑这道、把不合格的退回去。
+    </div>
+  </div>
+
+  <h3 class="sh">1.1 这份数据告诉我们什么 <span class="label">CALIBRATION</span></h3>
+
+  <p>
+    你给我看的那条真实数据(TikTok 游乐设施视频),MCP 已经返回了这些字段——
+    我按"给 LLM 用的 / 给规则用的 / 给运营看的"分了三类。
+    <strong>橙色是 LLM 读取的语义字段,绿色是规则可直接判定的字段,蓝色是直接给运营看的原始字段</strong>。
+  </p>
+
+  <div class="mcp-map">
+    <div class="mcp-map-title">一条 MCP 返回的字段全景</div>
+    <div class="mcp-map-sub">来自 get-viral-video-info · TaskId: KM5smRDvaH · 2026-04-21 抓取</div>
+
+    <div class="field-group">
+      <div class="fg-head">基础识别<small>运营直接看</small></div>
+      <div class="fg-items">
+        <span class="chip mcp">video_id</span>
+        <span class="chip mcp">platform</span>
+        <span class="chip mcp">region</span>
+        <span class="chip mcp">duration</span>
+        <span class="chip mcp">publishTime</span>
+        <span class="chip mcp">sourceUrl</span>
+        <span class="chip mcp">description</span>
+        <span class="chip mcp">tags</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="fg-head">热度指标<small>规则用</small></div>
+      <div class="fg-items">
+        <span class="chip rule key">viralScore</span>
+        <span class="chip rule">playCount</span>
+        <span class="chip rule">diggCount</span>
+        <span class="chip rule">collectCount</span>
+        <span class="chip rule">commentCount</span>
+        <span class="chip rule">shareCount</span>
+        <span class="chip rule">followerCount</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="fg-head">资产链接<small>下载/展示</small></div>
+      <div class="fg-items">
+        <span class="chip mcp">coverUrl</span>
+        <span class="chip mcp">videoDownloadUrl</span>
+        <span class="chip mcp">convertedUrl</span>
+        <span class="chip mcp">avatarUrl</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="fg-head">脚本拆解<small>MCP 已产出</small></div>
+      <div class="fg-items">
+        <span class="chip llm key">scriptCapture.is_effective_script</span>
+        <span class="chip llm">scriptCapture.topic_of_script</span>
+        <span class="chip llm">scriptCapture.original_text_breakdown.foreign_text</span>
+        <span class="chip llm">scriptCapture.original_text_breakdown.chinese_text</span>
+        <span class="chip llm">scriptCapture.bgm_lyrics_detected</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="fg-head">钩子&选题<small>MCP 已产出 · 含欧铁改编建议</small></div>
+      <div class="fg-items">
+        <span class="chip llm key">hook_extraction.hook_type</span>
+        <span class="chip llm">hook_extraction.hook_formula</span>
+        <span class="chip llm">hook_extraction.five_second_hook</span>
+        <span class="chip llm key">hook_extraction.rail_adapted_hook_example</span>
+        <span class="chip llm">topic_extraction.topic_type</span>
+        <span class="chip llm">topic_extraction.topic_formula</span>
+        <span class="chip llm key">topic_extraction.rail_topic_adaptation</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="fg-head">仿写草稿<small>MCP 已产出 3 条 × 4 语言</small></div>
+      <div class="fg-items">
+        <span class="chip llm key">imitationReproduction[].full_script.chinese</span>
+        <span class="chip llm">imitationReproduction[].full_script.english</span>
+        <span class="chip llm">imitationReproduction[].full_script.italian</span>
+        <span class="chip llm">imitationReproduction[].full_script.spanish</span>
+        <span class="chip llm">imitationReproduction[].publishing_copy.*</span>
+        <span class="chip llm">imitationReproduction[].hashtags.*</span>
+        <span class="chip llm">imitationReproduction[].recommended_opening.*</span>
+      </div>
+    </div>
+
+    <div class="field-group">
+      <div class="fg-head">深度分析<small>MCP 已产出</small></div>
+      <div class="fg-items">
+        <span class="chip llm">topicAnalysis.narrative_dimension</span>
+        <span class="chip llm">topicAnalysis.visual_deconstruction</span>
+        <span class="chip llm">topicAnalysis.copywriting_strategy</span>
+        <span class="chip llm">topicAnalysis.music_deconstruction</span>
+        <span class="chip llm">topicAnalysis.script_structure</span>
+        <span class="chip llm">topicAnalysis.creation_advice</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="callout-tag">◉ 立刻可砍的 Tool 清单</span>
+    <strong>extract_video_script、analyze_hook、rewrite_script、generate_publishing_copy</strong> ——
+    我之前的设计里这些都可以删。MCP 已经在调 Gemini 做这些事,再调一次 Claude 做同样的事是重复花钱。
+    SubAgent 的新角色是 <strong>"策展 + 判断"</strong>,不是"生成"。
+  </div>
+</section>
+
+
+<!-- ══════════ CHAPTER 02 ══════════ -->
+<section class="chap" id="c2">
+  <div class="chap-head">
+    <div class="chap-num">02</div>
+    <div class="chap-title-wrap">
+      <div class="chap-kicker">§ 数据的可信度边界</div>
+      <h2 class="chap-title">MCP 给的东西 <em>不是完美的</em></h2>
+    </div>
+  </div>
+
+  <p class="chap-lede">
+    MCP 抓取和分析是通用的,不懂 TrainPal 业务、不懂欧铁账号调性、不懂哪些意大利语表达在 TikTok 会被 Shadowban。
+    Skill 的价值,<strong>恰恰在 MCP 不懂的那几个问题上</strong>。
+  </p>
+
+  <h3 class="sh">2.1 MCP 会犯的三类错误 <span class="label">ERROR MODES</span></h3>
+
+  <table class="rt">
+    <thead>
+      <tr>
+        <th style="width:22%">错误类型</th>
+        <th style="width:36%">真实数据里的例子</th>
+        <th style="width:42%">Skill 要兜底的事</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>rail 改编不靠谱</strong></td>
+        <td><code>rail_adapted_hook_example: "画面:伦敦美景火车穿梭。文案:£5 to Edinburgh?"</code> —— 从游乐设施 3600$ 跳到 £5 伦敦到爱丁堡,跳跃太大,而且 £5 不是真实票价</td>
+        <td>LLM 要判断:这个改编<strong>在业务线语境下是否可信</strong>。不可信的直接标"创意参考用,不能直接用"。</td>
+      </tr>
+      <tr>
+        <td><strong>语言本地化过头</strong></td>
+        <td>Italian 版 hashtag 里出现 <code>#Treni Italia</code>(拼写错误应为 TrenItalia)、<code>#ItaliaInTreno</code>(不是高流量 tag)</td>
+        <td>LLM 按当地账号已有 hashtag 库过一遍,标出需要本地运营校对的 tag。</td>
+      </tr>
+      <tr>
+        <td><strong>合规盲区</strong></td>
+        <td>原视频用了 Ne-Yo 'So Sick' 的改编版 BGM,仿写脚本直接建议沿用——版权不明</td>
+        <td>LLM 识别任何"原视频用的付费/受版权保护内容",标记"需替换素材后才能发"。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="insight">
+    <div class="in-tag">◆ 设计原则</div>
+    <div class="in-body">
+      Skill = <strong>MCP 的本地业务加工层</strong>。
+      通用分析交给 MCP,业务判断是 Skill 独有的价值。
+      运营买单的不是"又一份 Gemini 分析",是"这条东西今天能不能在我账号上用"。
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ CHAPTER 03 ══════════ -->
+<section class="chap" id="c3">
+  <div class="chap-head">
+    <div class="chap-num">03</div>
+    <div class="chap-title-wrap">
+      <div class="chap-kicker">§ D1 的六个场景</div>
+      <h2 class="chap-title">运营 <em>每天/每周</em> 真正要做的事</h2>
+    </div>
+  </div>
+
+  <p class="chap-lede">
+    不是按手册 V2 里 38 个意图 ID 来排,是按<strong>运营真实工作节奏</strong>排。
+    每个场景对应一个 Skill,每个 Skill 有明确的触发话术、MCP 调用参数、LLM 决策点、飞书表产出。
+  </p>
+
+  <div class="scenarios">
+
+    <!-- I1.1 -->
+    <div class="scene">
+      <div class="scene-num">Ⅰ</div>
+      <div class="scene-body">
+        <div class="scene-head">
+          <span class="scene-id">I1.1</span>
+          <span class="scene-title">每日爆款速览</span>
+          <span class="scene-freq">DAILY · 每天晨会前跑</span>
+        </div>
+        <div class="utterance">给我看今天意铁有啥新爆款</div>
+        <div class="scene-meta">
+          <div class="sm-cell">
+            <div class="label">MCP 调用</div>
+            <div class="val"><code>get-viral-video-info</code><br>region=IT · publish_time=1 · sortType=0 · pageSize=20</div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">LLM 要做</div>
+            <div class="val">按 topic_type 做聚类,挑出最值得运营看的 <code>top_5</code></div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">规则打标</div>
+            <div class="val">viralScore 分档:百万/十万/万级热度,染不同颜色</div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">交付</div>
+            <div class="val">飞书表 · <code>viral_daily_IT</code><br>按批次(日期)分 view</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- I1.2 -->
+    <div class="scene">
+      <div class="scene-num">Ⅱ</div>
+      <div class="scene-body">
+        <div class="scene-head">
+          <span class="scene-id">I1.2</span>
+          <span class="scene-title">找能仿写的爆款</span>
+          <span class="scene-freq">WEEKLY · 周三选题会前</span>
+        </div>
+        <div class="utterance">给我 3 条能直接仿写的意铁爆款</div>
+        <div class="scene-meta">
+          <div class="sm-cell">
+            <div class="label">MCP 调用</div>
+            <div class="val"><code>get-viral-video-info</code><br>region=IT · publish_time=7 · minScore=1000000 · pageSize=50</div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">LLM 要做</div>
+            <div class="val">从 <code>imitationReproduction[]</code> 里挑最契合意铁账号的那一条;判断意大利语版本能否直发</div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">规则打标</div>
+            <div class="val">过滤 <code>is_effective_script=no</code>;合规风险必走人工复核</div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">交付</div>
+            <div class="val">飞书表 · <code>rewrite_candidates</code><br>含完整仿写脚本 + 可直发标记</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- I1.3 -->
+    <div class="scene">
+      <div class="scene-num">Ⅲ</div>
+      <div class="scene-body">
+        <div class="scene-head">
+          <span class="scene-id">I1.3</span>
+          <span class="scene-title">钩子素材库建设</span>
+          <span class="scene-freq">WEEKLY · 每周一自动跑</span>
+        </div>
+        <div class="utterance">把过去一周欧洲区的爆款钩子归档</div>
+        <div class="scene-meta">
+          <div class="sm-cell">
+            <div class="label">MCP 调用</div>
+            <div class="val"><code>get-viral-video-info</code><br>region=IT,ES,GB · publish_time=7 · pageSize=100(分页)</div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">LLM 要做</div>
+            <div class="val">几乎不出场。只做 rail_adapted_hook 的"可信度"二值判断</div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">规则打标</div>
+            <div class="val">按 <code>hook_type</code> 分类(价值型/悬念型/...)入库</div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">交付</div>
+            <div class="val">飞书表 · <code>hook_library</code><br>长期累积,按钩子类型建 view</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- I1.4 -->
+    <div class="scene">
+      <div class="scene-num">Ⅳ</div>
+      <div class="scene-body">
+        <div class="scene-head">
+          <span class="scene-id">I1.4</span>
+          <span class="scene-title">博主监控 · 合作机会</span>
+          <span class="scene-freq">WEEKLY · BD 每周二看</span>
+        </div>
+        <div class="utterance">最近欧洲哪些做火车/旅行的博主在爆</div>
+        <div class="scene-meta">
+          <div class="sm-cell">
+            <div class="label">MCP 调用</div>
+            <div class="val"><code>get-viral-video-info</code><br>keywords=train,travel · region=IT,ES,GB · publish_time=30</div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">LLM 要做</div>
+            <div class="val">按 <code>authorUserId</code> 去重聚合,判断博主垂直度(是否真做旅行内容)</div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">规则打标</div>
+            <div class="val">followerCount 分档 + 爆款条数统计,打 <code>头部/腰部/素人</code></div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">交付</div>
+            <div class="val">飞书表 · <code>creator_radar</code><br>BD 据此发 cold outreach</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- I1.5 -->
+    <div class="scene">
+      <div class="scene-num">Ⅴ</div>
+      <div class="scene-body">
+        <div class="scene-head">
+          <span class="scene-id">I1.5</span>
+          <span class="scene-title">周趋势简报</span>
+          <span class="scene-freq">WEEKLY · 周五自动生成</span>
+        </div>
+        <div class="utterance">给我出一份这周欧洲火车内容趋势</div>
+        <div class="scene-meta">
+          <div class="sm-cell">
+            <div class="label">MCP 调用</div>
+            <div class="val"><code>get-viral-video-info</code><br>keywords=train,rail · publish_time=7 · 多地区循环</div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">LLM 要做</div>
+            <div class="val">聚合 <code>topic_type + narrative_dimension</code>,产出一段 200 字的趋势叙述</div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">规则打标</div>
+            <div class="val">按 region × topic_type 交叉,找出同比增幅 top_3</div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">交付</div>
+            <div class="val">飞书文档 · 一页纸简报<br>+ 背后的明细表</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- I1.6 -->
+    <div class="scene">
+      <div class="scene-num">Ⅵ</div>
+      <div class="scene-body">
+        <div class="scene-head">
+          <span class="scene-id">I1.6</span>
+          <span class="scene-title">单条溯源分析</span>
+          <span class="scene-freq">ONDEMAND · 运营点一条问</span>
+        </div>
+        <div class="utterance">这条为什么能爆?我们能不能学?</div>
+        <div class="scene-meta">
+          <div class="sm-cell">
+            <div class="label">MCP 调用</div>
+            <div class="val"><code>get-viral-video-info</code><br>taskId=[运营指定] · 精确匹配单条</div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">LLM 要做</div>
+            <div class="val">基于 <code>topicAnalysis</code> 全量字段,做一段针对 TrainPal 的"能学到什么"总结</div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">规则打标</div>
+            <div class="val">无。输出即给运营看的文本</div>
+          </div>
+          <div class="sm-cell">
+            <div class="label">交付</div>
+            <div class="val">对话流里直接回答<br>+ 可选保存到 <code>learning_notes</code></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout">
+    <span class="callout-tag">◉ 排期建议</span>
+    <strong>先只做 I1.2</strong>。这是覆盖面最广、价值最高的场景——运营每周选题会都靠它。
+    I1.2 跑通,I1.1、I1.3 基本是改参数(拉的时间窗和排序变一下);
+    I1.4、I1.5 是新表但同套 runtime;I1.6 是对话流答题,最简单。
+    <strong>38 个意图坍缩成 6 个场景模板,一次写透一个,其他 5 个两周内全上线。</strong>
+  </div>
+</section>
+
+
+<!-- ══════════ CHAPTER 04 ══════════ -->
+<section class="chap" id="c4">
+  <div class="chap-head">
+    <div class="chap-num">04</div>
+    <div class="chap-title-wrap">
+      <div class="chap-kicker">§ 一个场景挖到底</div>
+      <h2 class="chap-title">I1.2 <em>端到端</em> 完整流程</h2>
+    </div>
+  </div>
+
+  <p class="chap-lede">
+    浩伟照着这一节写代码。从用户说第一句话,到飞书表出结果,每一步<strong>谁(MCP / LLM / 规则代码 / 写入)在做什么</strong>都标死。
+  </p>
+
+  <div class="deep-dive">
+
+    <h4 class="ssh">4.1 执行流 · 10 步</h4>
+
+    <div class="flow">
+
+      <div class="flow-step rule">
+        <div class="fs-num">1</div>
+        <div class="fs-tag">RULE</div>
+        <div class="fs-body">
+          <div class="fs-title">主 Agent 识别意图 + 抽槽位</div>
+          <div class="fs-desc">
+            用户说 <code>"给我 3 条能直接仿写的意铁爆款"</code>。主 Agent 命中 <code>I1.2</code>,
+            抽出 <code>business_line=IT · limit=3</code>。时间窗未提,默认 <code>publish_time=7</code>。
+          </div>
+          <div class="fs-note">
+            <b>缺槽位处理:</b> business_line 是必填,不填就追问"意铁/英铁/西铁?",其他槽位有默认值就不问。
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step rule">
+        <div class="fs-num">2</div>
+        <div class="fs-tag">RULE</div>
+        <div class="fs-body">
+          <div class="fs-title">SubAgent 加载 Skill 包</div>
+          <div class="fs-desc">
+            读 <code>skills/d1_viral/find-rewritable/</code> 下的 SKILL.md + questions.yaml + rules.md + feishu_schema.md。
+            这些文件决定后面每一步怎么跑。
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step mcp">
+        <div class="fs-num">3</div>
+        <div class="fs-tag">MCP</div>
+        <div class="fs-body">
+          <div class="fs-title">一次性调 get-viral-video-info 拉候选池</div>
+          <div class="fs-desc">
+            参数:<code>region=IT, publish_time=7, minScore=500000, sortType=0, pageSize=30</code>。
+            多拉一些(30 条),给后面筛选留余地。<strong>不翻页</strong>——第一页就是按爆款指数排序的 Top 30。
+          </div>
+          <div class="fs-note">
+            <b>参数决策:</b> minScore 设 50w 是经验值,过滤掉"虚热度"。如果运营要严格,Skill 里暴露这个参数让他调。
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step rule">
+        <div class="fs-num">4</div>
+        <div class="fs-tag">RULE</div>
+        <div class="fs-body">
+          <div class="fs-title">代码预筛 · 过滤掉没脚本的</div>
+          <div class="fs-desc">
+            遍历 30 条,<strong>丢掉</strong> <code>scriptCapture.is_effective_script != "yes"</code> 的。
+            再丢掉 <code>imitationReproduction</code> 为空数组的。
+            剩下的才进 LLM 那一步——<em>通常只剩 10-15 条</em>。
+          </div>
+          <div class="fs-note">
+            <b>为什么代码做这步:</b> MCP 已经给了 <code>is_effective_script</code> 字段,规则直接判,不需要 LLM 判断。省钱省时间。
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step llm">
+        <div class="fs-num">5</div>
+        <div class="fs-tag">LLM</div>
+        <div class="fs-body">
+          <div class="fs-title">LLM 策展 · 回答 5 个业务判断题</div>
+          <div class="fs-desc">
+            对剩下的 10-15 条,<strong>并行</strong>调 Claude。每条传入:<code>hook_extraction</code> + <code>topic_extraction</code> +
+            <code>imitationReproduction[0]</code>(即排序第一条仿写草稿) + 运营固定的"账号调性 profile"。
+            让 LLM 回答 5 个问题(见下方 4.2)。
+          </div>
+          <div class="fs-note">
+            <b>并发控制:</b> 同时开 5-10 个调用就够了,不要把 15 条同时发出去。每条 ~3s,15 条串行 45s、10 并发 5s,体验够用。
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step rule">
+        <div class="fs-num">6</div>
+        <div class="fs-tag">RULE</div>
+        <div class="fs-body">
+          <div class="fs-title">规则打动作标签</div>
+          <div class="fs-desc">
+            基于 LLM 5 个回答 + MCP 原始字段(<code>viralScore, region, duration</code> 等),
+            按 rules.md 里的规则表(见下方 4.3)给每条打标签:
+            <strong>可直发 / 需微调 / 仅参考 / 人工复核 / 跳过</strong>。
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step rule">
+        <div class="fs-num">7</div>
+        <div class="fs-tag">RULE</div>
+        <div class="fs-body">
+          <div class="fs-title">排序 + 取 top N</div>
+          <div class="fs-desc">
+            按 <code>action_tag 优先级 × viralScore 降序</code>,取用户要的 <code>limit=3</code>。
+            可直发 > 需微调 > 仅参考,同优先级内按 viralScore 排。
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step write">
+        <div class="fs-num">8</div>
+        <div class="fs-tag">WRITE</div>
+        <div class="fs-body">
+          <div class="fs-title">写入飞书多维表</div>
+          <div class="fs-desc">
+            按 feishu_schema.md 定义,每条 upsert 一行到 <code>rewrite_candidates</code> 表。
+            关键列:<code>video_id(主键)、cover、业务线、仿写脚本(意语)、可直发、动作标签、quote、批次</code>。
+            完整列映射见下方 4.4。
+          </div>
+          <div class="fs-note">
+            <b>幂等:</b> 同 video_id 重跑时用 <code>upsert</code>,不 <code>insert</code>。batch_id 换新,用于周一晨会统计当周产出。
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step write">
+        <div class="fs-num">9</div>
+        <div class="fs-tag">WRITE</div>
+        <div class="fs-body">
+          <div class="fs-title">存 drop 记录到审计表</div>
+          <div class="fs-desc">
+            Step 4 丢弃的(没有有效脚本)、Step 5 判"跳过"的,每条写一行到 <code>dropped_log</code> 表。
+            字段:<code>video_id, drop_reason, batch_id</code>。<em>跑的时候扔掉的要留痕,不然运营问起来没法追溯</em>。
+          </div>
+        </div>
+      </div>
+
+      <div class="flow-step rule">
+        <div class="fs-num">10</div>
+        <div class="fs-tag">RULE</div>
+        <div class="fs-body">
+          <div class="fs-title">回主 Agent 汇报</div>
+          <div class="fs-desc">
+            SubAgent 返回一段结构化 summary:<code>{"total_input": 30, "effective_scripts": 14, "recommended": 3, "review_needed": 2, "skipped": 25, "feishu_view_url": "..."}</code>。
+            主 Agent 拼成自然语言回复用户,并在右侧任务面板更新进度。
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <h4 class="ssh">4.2 LLM 在第 5 步只回答这 5 个问题</h4>
+
+    <div class="llm-box">
+      <h4>Skill · find-rewritable · 业务判断问题模板</h4>
+      <ul class="q-list">
+        <li>
+          <strong>rail 改编可信度</strong>:MCP 给的 <code>rail_adapted_hook_example</code> 对 TrainPal 意大利账号合不合理?
+          <em>options: [合理可用, 方向对但细节要改, 不合理]</em> · must_include: reason
+        </li>
+        <li>
+          <strong>意大利语版本能否直发</strong>:<code>imitationReproduction[0].full_script.italian</code> 在语言地道度、品牌调性、平台规范上,能不能直接复制粘贴发出?
+          <em>options: [可直发, 改 2-3 句即可, 整体要重写, 不建议用]</em> · must_include: quote, reason
+        </li>
+        <li>
+          <strong>合规风险点</strong>:原视频 BGM、出镜人、品牌元素,是否存在版权或肖像权风险?
+          <em>options: [无, 有-BGM, 有-肖像, 有-品牌, 未知]</em> · must_include: reason
+        </li>
+        <li>
+          <strong>hashtag 本地化质量</strong>:<code>hashtags.italian</code> 里有没有拼写错误、非主流 tag、或明显非意大利本地表达?
+          <em>options: [全部地道, 1-2 个需替换, 多个有问题]</em> · must_include: 指出具体哪个 tag
+        </li>
+        <li>
+          <strong>一句话定性</strong>:如果你是意铁账号运营,你用一句话描述"为什么选/不选这条",说什么?
+          <em>自由文本 · 不超过 30 字</em>
+        </li>
+      </ul>
+    </div>
+
+    <h4 class="ssh">4.3 动作标签 · 规则表(rules.md 核心)</h4>
+
+    <table class="rt">
+      <thead>
+        <tr>
+          <th style="width:8%">优先级</th>
+          <th style="width:52%">条件(按顺序匹配,先命中先出)</th>
+          <th style="width:20%">动作标签</th>
+          <th style="width:20%">运营要做什么</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>合规风险 ≠ 无 <strong>或</strong> 未知</td>
+          <td><span class="action-tag review">人工复核</span></td>
+          <td>法务同事看一眼再定</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>rail 改编 = 不合理 <strong>或</strong> 意语版本 = 不建议用</td>
+          <td><span class="action-tag skip">跳过</span></td>
+          <td>不要出现在候选里</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>rail 改编 = 合理 <strong>且</strong> 意语版本 = 可直发 <strong>且</strong> hashtag = 全部地道</td>
+          <td><span class="action-tag ship">可直发</span></td>
+          <td>明天就能发,绿色通道</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>意语版本 = 改 2-3 句 <strong>或</strong> hashtag = 1-2 个需替换</td>
+          <td><span class="action-tag review">需微调</span></td>
+          <td>运营按 LLM 的 reason 改后发</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>意语版本 = 整体要重写</td>
+          <td><span class="action-tag archive">仅参考</span></td>
+          <td>当钩子素材存档,不直接仿</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h4 class="ssh">4.4 飞书表 · rewrite_candidates 列映射</h4>
+
+    <p>
+      这张表是 SubAgent 的<strong>最终产出</strong>。每列清清楚楚标明来源——<span style="color:var(--royal);font-weight:500;">蓝色来自 MCP 原字段</span>、
+      <span style="color:#6a4c10;font-weight:500;">金色来自 LLM 判断</span>、<span style="color:#3a4a25;font-weight:500;">绿色由规则代码计算</span>。
+      <em>浩伟照这张表建表、写 upsert 逻辑</em>。
+    </p>
+
+    <div class="col-map">
+      <table>
+        <thead>
+          <tr>
+            <th>列名</th>
+            <th>字段来源</th>
+            <th>数据类型</th>
+            <th>取值示例</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">video_id</td>
+            <td class="source mcp">◆ MCP</td>
+            <td class="mono">string · 主键</td>
+            <td class="example">7628767545536892174</td>
+          </tr>
+          <tr>
+            <td class="mono">cover</td>
+            <td class="source mcp">◆ MCP</td>
+            <td class="mono">附件(coverUrl)</td>
+            <td class="example">封面图直接展示,运营扫一眼</td>
+          </tr>
+          <tr>
+            <td class="mono">业务线</td>
+            <td class="source rule">◆ RULE</td>
+            <td class="mono">enum(IT/GB/ES)</td>
+            <td class="example">从 region 映射而来</td>
+          </tr>
+          <tr>
+            <td class="mono">爆款分</td>
+            <td class="source mcp">◆ MCP</td>
+            <td class="mono">number(viralScore)</td>
+            <td class="example">1753516</td>
+          </tr>
+          <tr>
+            <td class="mono">钩子类型</td>
+            <td class="source mcp">◆ MCP</td>
+            <td class="mono">enum</td>
+            <td class="example">价值型 / 悬念型 / 认知差型 ...</td>
+          </tr>
+          <tr>
+            <td class="mono">rail 改编钩子</td>
+            <td class="source mcp">◆ MCP</td>
+            <td class="mono">text</td>
+            <td class="example">"£1 to Scotland?" 直接复用</td>
+          </tr>
+          <tr>
+            <td class="mono">仿写脚本(意语)</td>
+            <td class="source mcp">◆ MCP</td>
+            <td class="mono">long_text</td>
+            <td class="example">imitationReproduction[0].full_script.italian 完整内容</td>
+          </tr>
+          <tr>
+            <td class="mono">发布文案(意语)</td>
+            <td class="source mcp">◆ MCP</td>
+            <td class="mono">text</td>
+            <td class="example">imitationReproduction[0].publishing_copy.italian</td>
+          </tr>
+          <tr>
+            <td class="mono">hashtags(意语)</td>
+            <td class="source mcp">◆ MCP</td>
+            <td class="mono">multiselect</td>
+            <td class="example">#ViaggiItalia, #TreniEconomici, ...</td>
+          </tr>
+          <tr>
+            <td class="mono">rail 改编可信</td>
+            <td class="source llm">◆ LLM</td>
+            <td class="mono">enum(3 选 1)</td>
+            <td class="example">合理可用 / 方向对但细节要改 / 不合理</td>
+          </tr>
+          <tr>
+            <td class="mono">意语可直发</td>
+            <td class="source llm">◆ LLM</td>
+            <td class="mono">enum(4 选 1)</td>
+            <td class="example">可直发 / 改 2-3 句即可 / ...</td>
+          </tr>
+          <tr>
+            <td class="mono">合规风险</td>
+            <td class="source llm">◆ LLM</td>
+            <td class="mono">enum(5 选 1)</td>
+            <td class="example">无 / 有-BGM / 有-肖像 / 有-品牌 / 未知</td>
+          </tr>
+          <tr>
+            <td class="mono">hashtag 质量</td>
+            <td class="source llm">◆ LLM</td>
+            <td class="mono">enum(3 选 1)</td>
+            <td class="example">全部地道 / 1-2 个需替换 / 多个有问题</td>
+          </tr>
+          <tr>
+            <td class="mono">LLM 一句话</td>
+            <td class="source llm">◆ LLM</td>
+            <td class="mono">short_text</td>
+            <td class="example">"原视频是游乐设施,改写成低价票角度直接能用"</td>
+          </tr>
+          <tr>
+            <td class="mono">动作标签</td>
+            <td class="source rule">◆ RULE</td>
+            <td class="mono">enum(5 选 1)</td>
+            <td class="example">可直发 / 需微调 / 仅参考 / 人工复核 / 跳过</td>
+          </tr>
+          <tr>
+            <td class="mono">来源链接</td>
+            <td class="source mcp">◆ MCP</td>
+            <td class="mono">url</td>
+            <td class="example">sourceUrl 原视频链接</td>
+          </tr>
+          <tr>
+            <td class="mono">批次</td>
+            <td class="source rule">◆ RULE</td>
+            <td class="mono">string</td>
+            <td class="example">b_20260424_IT_a · 日期_地区_批次号</td>
+          </tr>
+          <tr>
+            <td class="mono">写入时间</td>
+            <td class="source rule">◆ RULE</td>
+            <td class="mono">datetime</td>
+            <td class="example">2026-04-24 14:23:56</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h4 class="ssh">4.5 伪代码 · 浩伟照着写</h4>
+
+<pre class="code"><span class="c"># skills/d1_viral/find-rewritable/runner.py</span>
+<span class="c"># 这就是 SubAgent 执行 I1.2 的完整代码骨架 · 不到 60 行</span>
+
+<span class="k">async def</span> run(slots, batch_id):
+    <span class="c"># Step 3: MCP 拉候选 (一次调用)</span>
+    videos = <span class="k">await</span> mcp.<span class="n">get_viral_video_info</span>(
+        region=slots.business_line,
+        publish_time=slots.time_range,
+        minScore=<span class="q">500000</span>,
+        sortType=<span class="q">0</span>,
+        pageSize=<span class="q">30</span>,
+    )
+    
+    <span class="c"># Step 4: 代码预筛</span>
+    candidates = [v <span class="k">for</span> v <span class="k">in</span> videos 
+                  <span class="k">if</span> v.scriptCapture.is_effective_script == <span class="s">"yes"</span>
+                  <span class="k">and</span> len(v.imitationReproduction) > <span class="q">0</span>]
+    
+    dropped = {<span class="s">"no_script"</span>: len(videos) - len(candidates)}
+    
+    <span class="c"># Step 5: LLM 策展 · 并发调</span>
+    <span class="k">async def</span> judge(v):
+        prompt = render(<span class="s">"questions.yaml"</span>, video=v, brand_profile=TRAINPAL_IT)
+        answer = <span class="k">await</span> claude.<span class="n">messages_create</span>(prompt, max_tokens=<span class="q">600</span>)
+        <span class="k">return</span> <span class="n">parse_json</span>(answer)
+    
+    judged = <span class="k">await</span> asyncio.<span class="n">gather</span>(*[judge(v) <span class="k">for</span> v <span class="k">in</span> candidates])
+    
+    <span class="c"># Step 6-7: 规则打标 + 排序</span>
+    rows = []
+    <span class="k">for</span> v, ans <span class="k">in</span> zip(candidates, judged):
+        tag = <span class="n">apply_rules</span>(ans)  <span class="c"># 就是 rules.md 那张表</span>
+        rows.append(<span class="n">build_feishu_row</span>(v, ans, tag, batch_id))
+    
+    <span class="n">rows.sort</span>(key=<span class="k">lambda</span> r: (PRIORITY[r.action_tag], -r.viral_score))
+    top_n = rows[:slots.limit]
+    
+    <span class="c"># Step 8-9: 写飞书 (upsert 幂等) + 写 dropped_log</span>
+    <span class="k">await</span> feishu.<span class="n">upsert_base</span>(<span class="s">"rewrite_candidates"</span>, top_n, key=<span class="s">"video_id"</span>)
+    <span class="k">await</span> feishu.<span class="n">insert_base</span>(<span class="s">"dropped_log"</span>, build_dropped(dropped, batch_id))
+    
+    <span class="c"># Step 10: 返回 summary 给主 Agent</span>
+    <span class="k">return</span> {
+        <span class="s">"total_input"</span>: len(videos),
+        <span class="s">"effective"</span>: len(candidates),
+        <span class="s">"recommended"</span>: len(top_n),
+        <span class="s">"feishu_view_url"</span>: feishu.<span class="n">view_url</span>(<span class="s">"rewrite_candidates"</span>, batch_id),
+    }</pre>
+
+  </div>
+
+  <div class="insight">
+    <div class="in-tag">◆ 关键工程事实</div>
+    <div class="in-body">
+      整个 I1.2 Skill 的<strong>代码量不超过 60 行</strong>,LLM 调用 <strong>只有一个地方</strong>(Step 5),
+      MCP 调用 <strong>只有一个地方</strong>(Step 3),飞书写入 <strong>只有两张表</strong>(主表 + drop 日志)。
+      剩下全是规则代码。<strong>浩伟 1 天写完,半天联调。</strong>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════ CHAPTER 05 ══════════ -->
+<section class="chap" id="c5">
+  <div class="chap-head">
+    <div class="chap-num">05</div>
+    <div class="chap-title-wrap">
+      <div class="chap-kicker">§ 精简后的 Tool 清单</div>
+      <h2 class="chap-title">D1 SubAgent 只需要 <em>5 个 Tool</em></h2>
+    </div>
+  </div>
+
+  <p class="chap-lede">
+    之前那套"D1 Tool 清单"里的 <strong>extract_video_script、analyze_hook、rewrite_script、generate_publishing_copy、compliance_check</strong> —— 
+    <strong>全删</strong>。MCP 已经提供这些能力。
+    Skill 需要的 Tool 就是下面这 5 个,浩伟专心实现这 5 个就够用了。
+  </p>
+
+  <div class="tool-grid">
+    <div class="tool-card mcp">
+      <div class="tc-tag">◆ MCP Tool · 已就绪</div>
+      <div class="tc-name">get_viral_video_info</div>
+      <div class="tc-desc">
+        查询爆款库,返回视频列表 + 完整分析字段。
+        覆盖 6 个场景(I1.1-I1.6)全部数据需求。
+      </div>
+      <div class="tc-params">
+        <b>参数:</b> region, publish_time, keywords, minScore, sortType, pageSize ...<br>
+        <b>返回:</b> videos[] with scriptCapture, hook, topic, imitation ...
+      </div>
+    </div>
+
+    <div class="tool-card feishu">
+      <div class="tc-tag">◆ 飞书 · 浩伟实现</div>
+      <div class="tc-name">upsert_feishu_base</div>
+      <div class="tc-desc">
+        按主键 upsert 一行到多维表。幂等重跑。
+        每个 Skill 产出的表都用这个写入。
+      </div>
+      <div class="tc-params">
+        <b>参数:</b> table_name, key_field, rows[] <br>
+        <b>返回:</b> {inserted: N, updated: M, view_url: "..."}
+      </div>
+    </div>
+
+    <div class="tool-card feishu">
+      <div class="tc-tag">◆ 飞书 · 浩伟实现</div>
+      <div class="tc-name">query_feishu_base</div>
+      <div class="tc-desc">
+        按标签、批次、时间窗查询多维表。
+        用于<strong>跨 Skill 串联</strong>——下一个 Skill 扫上一个 Skill 的产出。
+      </div>
+      <div class="tc-params">
+        <b>参数:</b> table_name, filter, order_by, limit<br>
+        <b>返回:</b> rows[]
+      </div>
+    </div>
+
+    <div class="tool-card feishu">
+      <div class="tc-tag">◆ 飞书 · 浩伟实现</div>
+      <div class="tc-name">create_feishu_view</div>
+      <div class="tc-desc">
+        在多维表里按批次/标签创建预置 view。
+        运营收到链接直接点开看对应 view,不用自己筛。
+      </div>
+      <div class="tc-params">
+        <b>参数:</b> table_name, view_name, filter_condition<br>
+        <b>返回:</b> view_url
+      </div>
+    </div>
+
+    <div class="tool-card feishu">
+      <div class="tc-tag">◆ LLM 工具封装</div>
+      <div class="tc-name">answer_with_template</div>
+      <div class="tc-desc">
+        读 questions.yaml + 输入数据 → 调 Claude → 返回符合 schema 的 JSON。
+        这是 Skill 里<strong>唯一一处调 LLM 的地方</strong>。
+      </div>
+      <div class="tc-params">
+        <b>参数:</b> yaml_template, input_data, brand_profile<br>
+        <b>返回:</b> JSON · 强制符合 output_schema
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="callout-tag">◉ 为什么只有 5 个</span>
+    因为 <strong>Skill 的复杂性应该体现在 SKILL.md 和 questions.yaml 里,不是在 Tool 里</strong>。
+    Tool 是原子能力,越简单越好,越能被复用越好。
+    D2-D6 其他 5 个领域的 SubAgent,前 4 个 Tool 都一样,只有 <code>answer_with_template</code> 的 yaml 换一份。
+  </div>
+</section>
+
+
+<!-- ══════════ CHAPTER 06 ══════════ -->
+<section class="chap" id="c6">
+  <div class="chap-head">
+    <div class="chap-num">06</div>
+    <div class="chap-title-wrap">
+      <div class="chap-kicker">§ 真的开工</div>
+      <h2 class="chap-title">下周的 <em>具体排期</em></h2>
+    </div>
+  </div>
+
+  <p class="chap-lede">
+    不是"第一阶段 / 第二阶段"那种模糊规划。每天具体干什么,谁交付,用这份手册哪一章。
+  </p>
+
+  <ol class="do-list">
+    <li>
+      <div class="idx">1</div>
+      <div>
+        <div class="main-t">飞书多维表建好 · rewrite_candidates + dropped_log</div>
+        <div class="sub-t">按本手册 § 4.4 的列映射在飞书里手动建表。18 列,半小时搞定。建好链接发浩伟。</div>
+      </div>
+      <div class="meta">
+        <span class="who">鸣飞</span>
+        DAY 1 · 30分钟
+      </div>
+    </li>
+
+    <li>
+      <div class="idx">2</div>
+      <div>
+        <div class="main-t">questions.yaml + rules.md 定稿</div>
+        <div class="sub-t">按 § 4.2 五个问题 + § 4.3 规则表落成文件,放 skills/d1_viral/find-rewritable/ 里。</div>
+      </div>
+      <div class="meta">
+        <span class="who">鸣飞</span>
+        DAY 1 · 2h
+      </div>
+    </li>
+
+    <li>
+      <div class="idx">3</div>
+      <div>
+        <div class="main-t">5 个 Tool 实现 · 先跑 Mock 版</div>
+        <div class="sub-t">按 § 5 的清单实现,get_viral_video_info 先 mock 一份返回,upsert_feishu_base 接真飞书 API。</div>
+      </div>
+      <div class="meta">
+        <span class="who">浩伟</span>
+        DAY 2-3 · 1.5天
+      </div>
+    </li>
+
+    <li>
+      <div class="idx">4</div>
+      <div>
+        <div class="main-t">SubAgent runtime · 就是 § 4.5 那 60 行</div>
+        <div class="sub-t">照伪代码写 Python。重点把 Step 4(规则预筛)和 Step 6(规则打标)的规则抽到独立函数,D2-D6 复用。</div>
+      </div>
+      <div class="meta">
+        <span class="who">浩伟</span>
+        DAY 3 · 1天
+      </div>
+    </li>
+
+    <li>
+      <div class="idx">5</div>
+      <div>
+        <div class="main-t">接真 MCP · 意铁实数据跑通</div>
+        <div class="sub-t">mock 换成真 MCP 调用,跑一次 region=IT 看飞书表出结果。关键检查点:§ 4.4 那张列映射表每一列都有值。</div>
+      </div>
+      <div class="meta">
+        <span class="who">鸣飞 + 浩伟</span>
+        DAY 4 · 半天
+      </div>
+    </li>
+
+    <li>
+      <div class="idx">6</div>
+      <div>
+        <div class="main-t">验收 · 鸣飞 5 分钟能拍板</div>
+        <div class="sub-t">鸣飞打开飞书表,只看"动作标签"列 + "LLM 一句话"列。能不能 5 分钟挑出 3 条下周可发的?能 = MVP 立住。</div>
+      </div>
+      <div class="meta">
+        <span class="who">鸣飞</span>
+        DAY 4 · 5min
+      </div>
+    </li>
+
+    <li>
+      <div class="idx">7</div>
+      <div>
+        <div class="main-t">Skill 复制 · 写 I1.1 每日速览</div>
+        <div class="sub-t">复制 find-rewritable/ 目录,改 YAML + 规则表 + 飞书表名,其他一行代码不动。验证模板可复用。</div>
+      </div>
+      <div class="meta">
+        <span class="who">鸣飞</span>
+        DAY 5 · 2h
+      </div>
+    </li>
+
+    <li>
+      <div class="idx">8</div>
+      <div>
+        <div class="main-t">对齐会 · 剩余 4 个场景认领</div>
+        <div class="sub-t">展示 I1.1 + I1.2 都跑通,证明架构 OK。让陈城认领 I1.3(钩子库),文佳认领 I1.5(周趋势)。</div>
+      </div>
+      <div class="meta">
+        <span class="who">全员</span>
+        DAY 5 · 1h
+      </div>
+    </li>
+  </ol>
+
+  <div class="insight">
+    <div class="in-tag">◆ 一周结束时的状态</div>
+    <div class="in-body">
+      I1.2 上线可用 · I1.1 跑通验证模板 · 
+      Runtime 和 5 个 Tool 全在 · 其他 4 个 D1 场景有人领。
+      <strong>D1 领域</strong>一周搞定,下周开 D2 素材打标,同一套 runtime,只写 YAML 和规则表。
+    </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="wrap" style="padding-left:56px; padding-right:56px;">
+  <div>TRIPFLOW D1 落地手册 · v1.0 · 2026-04-24</div>
+  <div class="stamp">◆ 鸣飞 · INTERNAL USE</div>
+  <div>"MCP 已经做完的事,别让 LLM 再做一遍"</div>
+</footer>
+
+</body>
+</html>
